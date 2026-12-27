@@ -12,6 +12,7 @@ import { SelectFilter, TextFilter } from "../../shared/Filters";
 import { ListPage } from "../../shared/ListPage";
 import { useNotify } from "../../shared/Notifications";
 import { useRefresh } from "../../shared/loading";
+import type { Filter, Sort } from "../../shared/useListState";
 import { OriginPayamakReportsLink } from "../RankedOrigins/OriginPayamakReportsLink";
 import { RankedOriginProvider } from "../RankedOrigins/RankedOriginProvider";
 import { DecidedDiagnosticsButtons, decidedDiagnosticRanks, isDecidedDiagnostics } from "./DecidedDiagnosticsButtons";
@@ -212,6 +213,9 @@ const triStateChoices = [
 	{ id: "false", name: "False" },
 ];
 
+const defaultSort: Sort = { field: "updated", order: "DESC" };
+const defaultFilter: Filter = { state: GetProtectedPayamakReportsStateEnum.Pending };
+
 export const PayamakReports = () => {
 	const navigate = useNavigate();
 
@@ -221,6 +225,8 @@ export const PayamakReports = () => {
 			title="Payamak Reports"
 			getId={(record) => record.globalId ?? ""}
 			getList={PayamakReportProvider.getList}
+			defaultSort={defaultSort}
+			defaultFilter={defaultFilter}
 			onDeleteMany={PayamakReportProvider.deleteMany}
 			onRowClick={(record) => navigate(`/PayamakReports/${encodeURIComponent(record.globalId ?? "")}/show`)}
 			getRowTitle={(record) => record.body || undefined}
