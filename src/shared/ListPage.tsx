@@ -10,7 +10,7 @@ import { useLoad, useRefresh } from "./loading";
 import { useNotify } from "./Notifications";
 import { PageHeader } from "./PageHeader";
 import { useSelection } from "./selections";
-import { useListState, type ListParams, type ListResult, type Sort } from "./useListState";
+import { useListState, type Filter, type ListParams, type ListResult, type Sort } from "./useListState";
 
 const exportLimit = 1000;
 const selectAllLimit = 250;
@@ -30,6 +30,7 @@ export const ListPage = <T extends object>({
 	getId,
 	getList,
 	defaultSort = { field: "id", order: "ASC" },
+	defaultFilter,
 	filters,
 	actions,
 	exportable = false,
@@ -45,6 +46,8 @@ export const ListPage = <T extends object>({
 	getId: (row: T) => string;
 	getList: (params: ListParams) => Promise<ListResult<T>>;
 	defaultSort?: Sort;
+	/** Filters of a URL without parameters. Keep the object stable between renders. */
+	defaultFilter?: Filter;
 	filters?: (controls: FilterControls) => ReactNode;
 	actions?: ReactNode;
 	exportable?: boolean;
@@ -57,7 +60,7 @@ export const ListPage = <T extends object>({
 }) => {
 	const notify = useNotify();
 	const refresh = useRefresh();
-	const { state, update, setFilter } = useListState(defaultSort);
+	const { state, update, setFilter } = useListState(defaultSort, defaultFilter);
 	const [selectedIds, select] = useSelection(name);
 	const { page, perPage, sort, filter } = state;
 

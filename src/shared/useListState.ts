@@ -35,14 +35,18 @@ const readState = (source: Record<string, unknown>, defaultSort: Sort): ListStat
 const toSearchParams = ({ page, perPage, sort, filter }: ListState) =>
 	new URLSearchParams([["page", String(page)], ["perPage", String(perPage)], ["sort", sort.field], ["order", sort.order], ...toFilterParams(filter)]);
 
-/** Page, sort and filters of a list, kept only in the URL. A URL without parameters shows the default list. */
-export const useListState = (defaultSort: Sort) => {
+/**
+ * Page, sort and filters of a list, kept only in the URL. A URL without parameters shows the default list.
+ * The default filter applies only then, so links with other filters and cleared filters stay as they are.
+ */
+export const useListState = (defaultSort: Sort, defaultFilter?: Filter) => {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const { field, order } = defaultSort;
 
 	const state = useMemo(() => {
-		return readState({ ...Object.fromEntries(searchParams), filter: readFilterParams(searchParams) }, { field, order });
-	}, [searchParams, field, order]);
+		const filter = searchParams.toString() === "" ? defaultFilter : readFilterParams(searchParams);
+		return readState({ ...Object.fromEntries(searchParams), filter }, { field, order });
+	}, [searchParams, field, order, defaultFilter]);
 
 	// Always holds the newest state, so two updates in quick succession do not undo each other.
 	const latest = useRef(state);
