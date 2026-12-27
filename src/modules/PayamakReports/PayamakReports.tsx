@@ -12,6 +12,7 @@ import { SelectFilter, TextFilter } from "../../shared/Filters";
 import { ListPage } from "../../shared/ListPage";
 import { useNotify } from "../../shared/Notifications";
 import { useRefresh } from "../../shared/loading";
+import { UserName } from "../../shared/UserName";
 import type { Filter, Sort } from "../../shared/useListState";
 import { OriginPayamakReportsLink } from "../RankedOrigins/OriginPayamakReportsLink";
 import { RankedOriginProvider } from "../RankedOrigins/RankedOriginProvider";
@@ -244,6 +245,7 @@ export const PayamakReports = () => {
 				{ key: "body", label: "Message", render: (record) => <PayamakCell record={record} /> },
 				{ key: "state", label: "State", sortBy: "state", render: (record) => <CategoryChip value={record.state} /> },
 				{ key: "origin", label: "Origin", sortBy: "origin", render: (record) => <OriginPayamakReportsLink origin={record.origin} newTab showRankedOriginLink /> },
+				{ key: "owner", label: "Owner", render: (record) => record.reporterUserGlobalId && <UserName id={record.reporterUserGlobalId} /> },
 				{ key: "detectedDiagnostics", label: "Detected", sortBy: "detectedDiagnostics", render: (record) => <CategoryChip value={record.detectedDiagnostics} /> },
 				{ key: "expectedDiagnostics", label: "Expected", sortBy: "expectedDiagnostics", render: (record) => <CategoryChip value={record.expectedDiagnostics} /> },
 				{ key: "decidedDiagnostics", label: "Decision", sortBy: "decidedDiagnostics", render: (record) => <DecidedDiagnosticsCell record={record} /> },
