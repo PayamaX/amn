@@ -151,17 +151,15 @@ const PayamakReportReviewFields = ({
 				return;
 			}
 
+			// Two, because the report just saved may still be listed. Same order as the default list.
 			const { data } = await PayamakReportProvider.getList({
-				pagination: { page: 1, perPage: 1 },
+				pagination: { page: 1, perPage: 2 },
+				sort: { field: "updated", order: "DESC" },
 				filter: { state: GetProtectedPayamakReportsStateEnum.Pending },
 			});
-			const nextId = data[0]?.globalId;
+			const nextId = data.find((report) => report.state === GetProtectedPayamakReportsStateEnum.Pending && report.globalId !== globalId)?.globalId;
 			if (nextId == null) {
-				notify("No pending reports left", { type: "info" });
-				navigate("/PayamakReports");
-				return;
-			}
-			if (nextId === globalId) {
+				// Nothing to go to: stay here and show the saved report.
 				refresh();
 				return;
 			}
